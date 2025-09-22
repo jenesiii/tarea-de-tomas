@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Colorido</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        form {
+            background: #ffffff;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        input {
+            margin: 5px 0;
+            padding: 10px;
+            width: calc(100% - 22px);
+            border: 1px solid #3498db;
+            border-radius: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+        }
+           #helloWorld {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <h2>Formulario de Datos</h2>
+    <form id="dataForm">
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" required>
+
+        <label for="age">Apellido:</label>
+        <input type="number" id="age" required>
+
+             <label for="age">Edad:</label>
+        <input type="number" id="age" required>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+       <div id="helloWorld">¡Hola Mundo!</div>
+
+    <h3>Datos Ingresados:</h3>
+    <div id="output"></div>
+
+    <script>
+        document.getElementById('dataForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Evita el envío del formulario
+
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+
+            const outputDiv = document.getElementById('output');
+            outputDiv.innerHTML = `<p><strong>Nombre:</strong> ${name}</p><p><strong>Edad:</strong> ${age}</p>`;
+        });
+    </script>
+</body>
+</html>
